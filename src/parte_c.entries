@@ -1,0 +1,29 @@
+0x0103  # el cargador salta aqui
+0x13AE  # tipo 0, rutina
+0x13EE  # tipo 1, rutina
+0x13F9  # tipo 2, rutina
+0x140A  # tipo 3, rutina
+0x5B40  # tipo 0, antes de su estado
+0x5DEE  # gancho
+0x5DFA  # la interrupcion
+0x13BE  # estado, de la tabla 0x5B41
+0x13D8  # estado, de la tabla 0x5B41
+0x13E7  # estado, de la tabla 0x5B41
+0x141B  # estado, de la tabla 0x5B47
+0x1422  # estado, de la tabla 0x5B49
+0x1429  # estado, de la tabla 0x5B4B
+0x6FEA  # orden 0 de la partitura
+0x6FF4  # orden 1 de la partitura
+0x7005  # orden 2 de la partitura
+0x704C  # orden 3 de la partitura
+0x7055  # orden 5 de la partitura
+0x7072  # orden 4 de la partitura
+0x708F  # orden 6 de la partitura
+0x709A  # orden 7 de la partitura
+0x70AD  # orden 8 de la partitura
+0x70C0  # orden 9 de la partitura
+0x70CC  # orden 14 de la partitura
+0x70E2  # orden 10 de la partitura
+0x7107  # orden 11 de la partitura
+0x713E  # orden 12 de la partitura
+0x714B  # orden 13 de la partitura

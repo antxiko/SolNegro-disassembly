@@ -1,0 +1,68 @@
+51fe el dibujo cae en media columna
+5856 las ocho teclas
+5867 los cuatro personajes: tipo, Y y X
+5882 el texto del final
+5a44 el hueco
+5a4c las letras
+5b24 los siete bytes de cada tipo
+5dee el gancho de la interrupcion
+601b la copia del gancho de la BIOS
+601c la copia del gancho de la BIOS
+60b2 la linea de texto
+61aa la columna que entra en la linea
+62b2 el silencio
+65a7 el silencio
+683c el silencio
+6d90 las rutinas de las ordenes de musica
+6dae una envolvente que no hace nada
+717d la marca de antes de las fichas
+717e las teclas de ahora
+717f las teclas de antes
+7184 el texto que corre
+7186 hay texto corriendo
+7187 calor, que aqui no se usa
+718a calor, que aqui no se usa
+719d cuadros que han pasado
+71a1 hay que dejar de mover, que aqui no se usa
+71a4 por donde va el texto, en medias letras
+71b6 vida, que aqui no se usa
+71b7 vida, que aqui no se usa
+71e0 canal A
+71e1 el canal A, desde el segundo byte
+71f9 canal B
+7212 canal C
+722b periodo del ruido; el bit 7, si ha cambiado
+722c mezclador del PSG
+722d que canal se esta tocando
+722e pila del canal A
+7238 pila del canal B
+7242 pila del canal C
+7266 X donde se pinta
+7268 Y donde se pinta
+726e X del fondo
+7270 Y del fondo
+7272 alto del dibujo
+7273 ancho del dibujo
+7274 columnas que se quedan fuera por la izquierda
+7275 filas que se quedan fuera por arriba
+7276 columnas que se ven
+7277 filas que se ven
+7278 el dibujo va del reves
+727b el dibujo va sin mascara, o corrido medio byte
+7280 cuantos rectangulos hay que repintar
+7281 los rectangulos que hay que repintar
+7320 lo que va antes de las fichas
+7321 la marca de antes de las fichas
+7322 la primera ficha
+7333 el corazon
+7335 estado del corazon
+7337 besos que le quedan
+7603 la ultima ficha
+7615 la marca de despues de las fichas
+7616 la tira de caracteres del fondo, con la columna de la izquierda
+7836 los aparcados: marca, tipo, Y y X
+f3e0 copia del registro 1 del VDP
+f3eb color del borde
+fcc0 la ranura de la BIOS
+fd9f el gancho de la interrupcion
+fda0 H.TIMI

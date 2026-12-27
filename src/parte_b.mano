@@ -1,0 +1,516 @@
+# Sol Negro, parte b: lo escrito a mano
+L 0x0103 salto_al_arranque El cargador entra por aqui
+L 0x1114 arranque Variables, pantalla y marco; no vuelve
+L 0x1124 al_titulo El titulo, y una partida nueva
+L 0x1151 vuelta Una vuelta del juego
+L 0x1157 mira_el_teclado El truco, las teclas, la pausa, el juego y el marcador
+L 0x115D un_paso_del_juego Mueve, desplaza la ventana, pinta y vuelca
+L 0x1174 marcador El calor, el eclipse y los puntos
+L 0x1187 pide_el_codigo Tres intentos; si no, borra la memoria y reinicia
+L 0x11B2 borra_lo_escrito Los siete huecos, con puntos otra vez
+L 0x11D1 pantalla_del_codigo El letrero y los siete puntos
+L 0x11E9 escribe_y_ensenia Un letrero al bufer, y a la pantalla
+L 0x11F0 es_el_codigo Z si las siete cifras son las buenas
+L 0x1200 teclea_el_codigo Una cifra tras otra, hasta siete
+L 0x1217 nada_1 Un ret: no hace nada
+L 0x125F espera_una_cifra A, la cifra que se pulsa, ya soltada
+L 0x12C3 mira_el_eclipse Si ha pasado a otro trozo del nivel, mueve la luna
+L 0x12D5 cuenta_la_vuelta Una vuelta mas en el contador
+L 0x12DD mira_el_truco F5, 1, 6, 9 y STOP a la vez
+L 0x1309 truco_puesto Con las cinco: a la heroina ya no le dan, o le vuelven a dar
+L 0x131E mira_pausa Abandonar o parar
+L 0x132C calor_de_la_mochila Sube mientras se vuela y baja despues
+L 0x1336 enfria_la_mochila Un grado menos
+L 0x1342 calienta_la_mochila Un grado mas; al llegar al tope, se para
+L 0x1358 entre_4 Entre cuatro: lo que se ve en la barra
+L 0x135E mochila_quemada Deja de volar: cuesta puntos y suelta a quien la arregla
+L 0x136F arma_quemada Deja de disparar: cuesta puntos y suelta a quien lo arregla
+L 0x1380 quita_puntos Cincuenta puntos menos, si los hay
+L 0x138E calor_del_arma Sube mientras se dispara y baja despues
+L 0x13BA abandona Al titulo
+L 0x13BD recien_pulsado Z si la combinacion del truco no acaba de apretarse
+L 0x13CE pausa_recien_pulsada Z si STOP no acaba de apretarse
+L 0x13D5 en_pausa Parado hasta que se vuelve a pulsar
+L 0x1447 variables_de_partida A cero, con las dos barras de vida llenas
+L 0x1468 crea_personajes Los de la lista del nivel, y las cinco balas
+L 0x148E crea_objetos Recorre la lista del nivel: a la vista, a una ficha; si no, aparcados
+L 0x1496 crea_objetos_desde Crea los objetos de la lista IY a partir de la ficha IX
+L 0x14CA crea_objeto Llena la ficha de 16 bytes del objeto IX con la entrada IY de la lista
+L 0x14EF siguiente_de_lista Siguiente entrada de la lista de objetos (4 bytes)
+L 0x14F6 fin_aparcados Cierra la lista de aparcados
+L 0x14F9 aparca_derecha Lo apunta en su ficha y lo copia en la lista de aparcados
+L 0x1503 copia_a_aparcados Marca, tipo, Y y X, en la lista de aparcados
+L 0x151C vacia_objetos Todas las fichas a cero, y las marcas de fin
+L 0x1532 donde_mira_el_fondo La X de la heroina menos 40
+L 0x153E musica_del_titulo Las tres voces de la musica
+L 0x1541 musica_hl Toca tres partituras; aqui se entra por delante
+L 0x154A silencio Tres partituras vacias
+L 0x1558 borra_variables Las variables y las fichas, a cero
+L 0x1583 alto_de_pie La heroina vuelve a medir lo que de pie
+L 0x3B33 dibuja_todo Mueve, sigue a la heroina, pinta y vuelca
+L 0x3B4F dibuja_el_final Lo mismo, en la escena final
+L 0x3B5B borra_la_escena El trozo de los dos personajes, en negro
+L 0x3B6D sigue_a_la_heroina El fondo se mueve para dejarla a 18 columnas del borde
+L 0x3B96 fondo_atras Se va a la izquierda: si se puede, el fondo retrocede
+L 0x3BAD restaura_fondo Repinta el fondo en los rectangulos sucios del cuadro anterior
+L 0x3BCE restaura_uno Repinta el fondo de un rectangulo, corrido lo que haya avanzado el fondo
+L 0x3BD1 restaura_corrido Repinta el fondo del rectangulo IY corrido A columnas
+L 0x3BF2 restaura_atras El fondo ha retrocedido: lo que se sale por la izquierda
+L 0x3C05 restaura_trozo Repinta del fondo el trozo del rectangulo que queda dentro (columnas, filas)
+L 0x3C15 restaura_desde Desde la fila y columna del rectangulo, las filas que caben en las 16 de la zona
+L 0x3C30 restaura_tira Repinta desde la tira de caracteres del fondo
+L 0x3C7A restaura_enteras Sigue de dos en dos medias columnas
+L 0x3C7E restaura_dos Dos medias columnas del rectangulo
+L 0x3CA2 restaura_ultima La ultima media columna
+L 0x3CAC pinta_objetos Pinta los objetos de atras adelante: borra los marcados y pinta los que estan en uso
+L 0x3CD6 pinta_uno Un personaje: su dibujo, sencillo o por piezas
+L 0x3D09 pieza_n HL + 5*(B-1): la pieza B de la lista
+L 0x3D14 compuesto Un dibujo compuesto: el primero y luego (ix+6) piezas de 5 bytes (dy, dx, dx girado, dibujo)
+L 0x3D31 pinta_pieza Una pieza del dibujo compuesto: su posicion relativa y su dibujo
+L 0x3D88 pinta_dibujo Pinta el dibujo HL (B alto, C ancho) en: recorta, apunta el rectangulo sucio y lo pinta
+L 0x3E03 fuera_de_pantalla Fuera: se marca con el bit 6
+L 0x3E0C apunta_sucio Apunta el rectangulo del dibujo para repintarle el fondo; cuarenta como mucho
+L 0x3E2C rectangulo Los 4 bytes del rectangulo: fila, columna, columnas y filas
+L 0x3E55 direccion_del_bufer DE, donde caen en el bufer la fila B y la columna C
+L 0x3E68 direccion_vram_col + 8 por columna
+L 0x3E76 direccion_vram DE, lo mismo en la pantalla
+L 0x3E82 decorados Repinta los decorados que van por delante de los personajes
+L 0x3EBF busca_dibujo HL, el dibujo C del tipo L; el bit 15 dice que va del reves
+L 0x3EDF tamano_dibujo B y C, ancho y alto del dibujo; con 0x7F, el alto lo dice la ficha
+L 0x3EEC recorta Acarreo si el dibujo no se ve; si no, deja apuntado lo que se ve
+L 0x3EF2 recorta_x El recorte en horizontal contra el fondo
+L 0x3F53 recorta_y El recorte en vertical
+L 0x3FBB pinta_recortado Pinta en el bufer el trozo visible del dibujo, fila a fila
+L 0x3FEE pinta_fila Una fila del dibujo: mascara y dibujo por medias columnas (o al reves si esta girado)
+L 0x403C fila_corrida Una fila de un dibujo que cae a medias entre dos bytes
+L 0x408D fila_corrida_reves Lo mismo, dada la vuelta
+L 0x40DE fila_del_reves Una fila del dibujo, dada la vuelta
+L 0x4125 byte_de_la_derecha HL, el byte de al lado en el bufer
+L 0x4134 byte_de_la_izquierda HL, el byte de antes
+L 0x4145 fondo_quieto El fondo no se ha movido en este cuadro
+L 0x414A fondo_avanza Corre el bufer y mete las columnas nuevas por la derecha
+L 0x4193 tope_derecho No deja pasar del final
+L 0x41AC fondo_retrocede El fondo retrocede: corre el bufer a la derecha y mete columnas por la izquierda
+L 0x41F7 tope_izquierdo No deja pasar del principio
+L 0x420D corre_izquierda Corre el bufer a la izquierda lo que avanza el fondo (bytes enteros y medio byte)
+L 0x421E corre_bytes_izq Las columnas enteras, de golpe
+L 0x4239 corre_medio_izq Corre las 128 filas medio byte a la izquierda
+L 0x4253 corre_derecha Corre el bufer a la derecha lo que retrocede el fondo
+L 0x426A corre_bytes_der Las columnas enteras, de golpe
+L 0x429D columna_nueva_der La tira de caracteres del fondo corre una columna y se mete la nueva a la derecha
+L 0x42A8 columna_der Mete la columna de la derecha
+L 0x42B2 columna_nueva_izq La tira de caracteres corre a la derecha y se mete la columna nueva a la izquierda
+L 0x42BD columna_izq Mete la columna de la izquierda
+L 0x42C7 caracter_medio Un caracter del fondo en media columna
+L 0x42F5 pinta_columna Pinta A caracteres de la columna IX del fondo en el bufer DE (enteros o en media columna)
+L 0x4310 pinta_columna_par Columna par: entera o girada segun el bufer
+L 0x4322 columna_derecha Los caracteres de la columna, uno debajo de otro
+L 0x434A columna_cambiada Lo mismo, con las mitades de cada byte cambiadas
+L 0x436B pinta_columnas_dos Dos medias columnas: enteras o corridas medio caracter
+L 0x4377 pinta_columna_sin_mascara Los caracteres de la columna, copiados tal cual
+L 0x4394 pinta_columna_media Los caracteres de la columna corridos medio caracter
+L 0x43B1 pinta_fondo El fondo entero: 16 filas de 32 caracteres, al bufer
+L 0x43BA pinta_fondo_fila Una fila de 32 caracteres
+L 0x43D9 donde_empieza El fondo, 18 columnas a la izquierda de la heroina, sin pasar de los topes
+L 0x4462 dobla_la_mitad_alta A, cuatro puntos pasados a ocho
+L 0x4488 pinta_en_grande Un dibujo al doble de ancho y de alto; uno y otro, por turno
+L 0x44A8 que_dibujo_grande HL y DE, el primer dibujo y su sitio
+L 0x44B4 medidas_grande B y C, las del dibujo
+L 0x44B9 filas_dobles Cada fila, dos veces
+L 0x44DD fila_doble Una fila, con cada punto doble
+L 0x44EE columna_del_mapa La columna del nivel que toca: 8 bloques, dos caracteres de cada uno
+L 0x4501 bloque_de_columna Los 8 bloques de la columna, de arriba abajo: dos caracteres por bloque en la tira
+L 0x4517 bloque E y D, los dos caracteres del bloque A que caen en esa columna
+L 0x451B bloque_4 Cuatro bytes por bloque; con la columna impar, los de la derecha
+L 0x4526 bloque_dos E = el caracter de arriba y D = el de abajo
+L 0x452C llena_la_tira Las 33 columnas de caracteres que se ven, y las dos de los lados
+L 0x452F llena_tira Llena la tira de caracteres con las 33 columnas que se ven
+L 0x454E entran_objetos Los aparcados que ya se ven pasan a una ficha libre
+L 0x45B0 aparcado_a_la_vista Acarreo si el aparcado cae en la pantalla
+L 0x45BC busca_hueco IX, una ficha libre de las de los demas; acarreo si no hay
+L 0x4679 fila_a_la_izquierda Toda la fila, cuatro puntos a la izquierda
+L 0x46F9 fila_a_la_derecha Toda la fila, cuatro puntos a la derecha
+L 0x518C escribe_cadena La cadena IY, en el bufer: 0xFF, fila y columna cambian de sitio; 0 acaba
+L 0x51C1 dibujo_de_letra HL, el dibujo de la letra A
+L 0x51DB multiplica HL = A * DE
+L 0x5200 azar A = numero al azar
+L 0x521A guarda_azar Guarda la semilla nueva y da su byte bajo
+L 0x5221 anima Un paso de la animacion: dibujos de C a B-1, uno cada E+1 cuadros (ix+3); acarreo al acabar
+L 0x524A paso_anim Cuenta los cuadros del dibujo y pasa al siguiente
+L 0x529E distancia_x HL = X del objeto - X de la heroina (Acarreo si la heroina esta a la derecha)
+L 0x52A1 resta_x_de Compara HL con la X de la ficha
+L 0x52A7 resta_x Compara HL y DE
+L 0x52B8 distancia_y A, cuanto hay hasta la heroina a lo alto
+L 0x52C3 pisa_algo_que_mata Acarreo si el suelo que pisa mata
+L 0x52CC mira_el_suelo Si toca suelo al bajar, se queda encima
+L 0x531F choca_lados Si choca de lado, se queda pegado y lo apunta
+L 0x53C3 limites_del_vuelo No pasa de los dos topes que le toquen
+L 0x5406 mira_el_techo Si da con el techo al subir, se para
+L 0x5461 recorre_bloques Busca en la lista un suelo o una pared que lo corte
+L 0x54B1 siguiente_bloque El siguiente bloque de la lista
+L 0x54BB lista_de_la_columna Los suelos y paredes de esas columnas; Z si no hay
+L 0x54DC toca_por_x Acarreo si se tocan a lo ancho
+L 0x54FE toca_por_y Acarreo si se tocan a lo alto
+L 0x550B tamano_objeto Apunta alto y ancho de su tipo
+L 0x550E medidas_de_l Lo mismo, del tipo L
+L 0x551F se_cruzan Acarreo si los tramos (H, L) y (B, C) se cruzan
+L 0x5527 toca_a_la_heroina Acarreo si lo toca; agachado, es mas bajo
+L 0x5551 toca_a_la_heroina_1 Las medidas y la prueba
+L 0x5573 toca_al_pez Acarreo si toca al pez
+L 0x5602 ficha_libre IY, una ficha libre de las veinte; acarreo si no hay
+L 0x5608 libre_en_b Desde IY, B fichas
+L 0x560C libre_mira Mira si la ficha esta en uso
+L 0x562D mueve_a_todos Recorre las fichas y mueve a cada uno
+L 0x5652 objeto Un objeto: los que dependen de estar en pantalla, el manejador de cada cuadro y el de su estado
+L 0x5699 cada_cuadro El manejador de cada cuadro del tipo (salvo con el bit 5)
+L 0x569E llama_a_su_rutina Salta a la de IY
+L 0x56AC salta_hl jp (hl)
+L 0x56B8 aparca_objeto Al salir de la vista, vuelve a la lista de aparcados y deja la ficha
+L 0x56CE guarda_ficha Apunta en la lista donde se ha quedado
+L 0x56FB apunta_que_se_ha_ido Su sitio en la lista de aparcados queda a la espera
+L 0x5709 su_aparcado HL, su sitio en la lista de aparcados; Z si no tiene
+L 0x5712 a_la_vista Acarreo si la X HL esta fuera de la pantalla mas A a cada lado
+L 0x5721 a_la_vista_der El margen izquierdo en BC y el derecho (64 de pantalla + A) en DE
+L 0x5736 sus_datos IY, los siete bytes de su tipo
+L 0x5739 datos_del_tipo Lo mismo, del tipo L
+L 0x574E anima_y_acaba Un paso de la animacion; con acarreo, no ha acabado
+L 0x5759 anda Anima, se mueve lo que dice la animacion y mira si choca
+L 0x577F techo_y_suelo Mira las dos cosas
+L 0x585E entre_ocho A entre ocho
+L 0x597B anima_lado Anima con la animacion del lado al que mira
+L 0x5980 segun_el_lado Dos posturas mas alla si mira a la izquierda
+L 0x5988 anima_c La animacion C del descriptor IY (velocidad, primer y ultimo dibujo)
+L 0x599F suma_velocidad Suma la velocidad a la posicion
+L 0x59C2 extiende BC = C con signo
+L 0x5E5B t_buzo De cara a la heroina; espera a que haya una bala cerca
+L 0x5E7C buzo_empieza La primera vez
+L 0x5E80 calavera_empieza La primera vez
+L 0x5E89 hay_balas NZ si vuela alguna bala de la heroina
+L 0x5EB3 t_bala Recta, hasta que choca
+L 0x5EF7 t_estallido La nube del estallido, y se quita
+L 0x5F05 t_ayudante Trae el arreglo: baja despacio hacia la heroina
+L 0x5F55 t_pez El companiero sigue a la heroina, un poco por encima
+L 0x5FA0 t_oleada Cada uno sigue el mismo camino, uno detras de otro
+L 0x5FE4 sale_el_siguiente Cada cuatro vueltas, el siguiente de la fila
+L 0x600C camino_otra_vez El recorrido, desde el principio
+L 0x6015 oleada_espera No se mueve hasta que se le ve
+L 0x6038 t_nadador Los que nadan de lado a lado; cada uno, a su manera
+L 0x6060 como_empieza Segun donde este
+L 0x6098 como_nada Segun el tipo
+L 0x60BE busca_su_tipo Salta a la rutina de su tipo
+L 0x60CE nada_ondulando Sube y baja entre dos alturas
+L 0x60F1 nada_muy_hondo Lo mismo, bajando mas
+L 0x6114 nada_y_ataca Sube y baja, y se lanza si tiene a la heroina debajo
+L 0x61A2 da_la_vuelta_y Cambia de subir a bajar
+L 0x61AB da_la_vuelta_x Cambia de lado
+L 0x61BC nada_despacio Sube y baja, con otra animacion
+L 0x61F3 gamba_salta Mas deprisa cuanto mas abajo
+L 0x6222 gamba_postura La de su lado
+L 0x6244 t_estrella Da vueltas en su sitio
+L 0x624B t_bidon Espera, cae y estalla en el suelo
+L 0x627A bidon_espera Hasta que la heroina esta cerca
+L 0x6286 bidon_estalla La explosion, y se quita
+L 0x6293 t_arena_movediza Si la pisa la heroina, se abre y se la traga
+L 0x62AE se_la_traga Tres puntos mas abajo cada vez
+L 0x62D6 t_planta Se estira cuando la heroina pasa cerca
+L 0x630B t_arpon Recto hacia la izquierda, hasta perderse
+L 0x6331 t_burbujas Las que echan la heroina y el pez, por turno
+L 0x6358 t_burbujas_del_arreglo Las de quien trae el arreglo
+L 0x637F t_barca Va y viene por la superficie
+L 0x639D barca_empieza Hacia la heroina
+L 0x63C9 t_cable Cuelga de la barca; sube y baja
+L 0x643C cable_empieza Desde media altura
+L 0x6449 suelta_arpones Tres, si no quedan de antes: por darle a un delfin
+L 0x6465 un_arpon A su altura, desde la derecha
+L 0x6492 burbujas_de_quien De la heroina o del pez, una vez cada uno
+L 0x64CA suelta_oleada Seis enemigos en fila, si no queda ninguno de la anterior
+L 0x655C llama_al_mecanico Quien arregla la mochila, por arriba y con humo
+L 0x659B pon_el_humo Una ficha de humo atada a la otra
+L 0x65B9 llama_a_gonzo El letrero que arregla el arma, por arriba y con humo
+L 0x65F8 heroina_echa_humo El humo sale de su espalda
+L 0x6613 donde_va_el_humo Segun el lado y lo que se ha quemado
+L 0x6631 su_tramo Entre que dos paredes esta
+L 0x6708 vuelve_a_su_estado Acabada la animacion, al estado cero
+L 0x6735 heroina_burbujea La nube, y sube hecha burbujas
+L 0x6774 buzo_sube_y_baja Hacia la altura de la heroina
+L 0x6785 buzo_se_mueve Entre lo mas alto y lo mas bajo
+L 0x67B2 buzo_esquiva Se aparta de la bala que viene
+L 0x6810 bala_que_viene Acarreo si alguna bala de la heroina le va a dar
+L 0x6835 bala_que_viene_1 La prueba, con esa bala
+L 0x6849 buzo_dispara De vez en cuando, hacia donde esta la heroina
+L 0x68AF buzo_se_coloca A la altura de la heroina
+L 0x6CCD lee_el_final Salta al cargador, que sigue en la memoria, a por el resto de la cinta
+L 0x6CD3 titulo El nombre, las teclas y dos dibujos grandes; espera el disparo
+L 0x6D4F escribe_titulo Con un 0x4F en 0xFCBC, se va derecho al final
+L 0x6D6A escribe_titulo_1 Los dos letreros
+L 0x6D88 a_cifras HL en cinco cifras
+L 0x6D8E cifra_10000 Cuenta las decenas de mil
+L 0x6D9A cifra_1000 Cuenta los millares
+L 0x6DA7 cifra_100 Cuenta las centenas
+L 0x6DB3 cifra_10 Cuenta las decenas; lo que queda son las unidades
+L 0x6DD2 escribe_numero HL en cinco cifras, en la pantalla
+L 0x6DF0 titulo_parpadea El nombre, de un tamanio y de otro
+L 0x7251 t_heroina Segun las teclas: anda, sube, se agacha y dispara
+L 0x7286 heroina_derecha Un paso a la derecha
+L 0x72B0 heroina_anda El paso, su ruido y, si pierde el suelo, a caer
+L 0x72C6 heroina_izquierda Un paso a la izquierda
+L 0x72F2 cae_derecha Cae yendo a la derecha
+L 0x72FA cae_izquierda Cae yendo a la izquierda
+L 0x7304 paso_lateral A, lo que avanza de lado en el aire: 3
+L 0x7307 cae_deprisa Con abajo, cae mas deprisa
+L 0x731F heroina_quieta Sin teclas: en el suelo, de pie; en el aire, cae
+L 0x7328 heroina_cae Cae cinco puntos por vuelta
+L 0x732C heroina_en_el_aire Se mueve y mira si pisa o choca
+L 0x7337 heroe_en_el_aire Se mueve y mira si pisa o choca
+L 0x7378 calla_y_se_levanta Para el ruido de subir, y se queda quieta
+L 0x737B calla_la_mochila Si ya no se vuela, para su ruido; y se queda quieta
+L 0x739C se_levanta Si estaba agachada y ya no aprieta abajo
+L 0x73B2 suena Un efecto, el A, por el primer canal
+L 0x73D7 heroe_derecha Un paso a la derecha
+L 0x73E3 vuela_izquierda Arriba y a la izquierda
+L 0x73EF heroina_vuela Sube con la mochila, si no esta quemada
+L 0x7439 vuela_sin_mochila Con la mochila quemada, cae
+L 0x7457 heroina_agachada Abajo: en el suelo se agacha; en el aire, cae deprisa
+L 0x7493 se_agacha Baja el cuerpo y mide menos
+L 0x74AE de_pie Sube el cuerpo y vuelve a medir lo de antes
+L 0x74C6 mira_a_la_derecha Sin moverse
+L 0x74CB mira_a_la_izquierda Sin moverse
+L 0x74D0 dispara Una bala hacia donde mira
+L 0x74FA pon_la_bala A la altura del arma, si no esta quemada
+L 0x753A bala_libre IY, una bala libre; acarreo si las cinco vuelan
+L 0x754F heroina_muere Le han dado: explota
+L 0x7564 vuelve_atras Al ultimo punto de control que haya pasado
+L 0x75DE pierde_vida Una menos, y el fondo entero otra vez
+L 0x75EA suelta_ayudantes Quita a los que traian el arreglo
+L 0x761D quita_si_es IY, fuera si es del tipo A
+L 0x7629 una_vida_menos A cero, al titulo
+L 0x9430 mira_sitios Si pisa uno de los sitios de su lista, hace lo que diga
+L 0x945E mira_un_sitio El sitio IY: X, y altura si la pide
+L 0x949A c_tiburon Aguanta veinte balas; hiere al pez y mata
+L 0x949D c_barca Hiere al pez y mata
+L 0x94A0 c_mata Si toca a la heroina, la mata
+L 0x94A7 c_nadador Hiere al pez, mata, y le dan las balas
+L 0x94B9 fuera_por_la_izquierda Se quita
+L 0x94BE c_bidon Igual; y al tocar, estalla
+L 0x94D4 c_arena Si la heroina la pisa, ya no hay quien la salve
+L 0x94ED c_delfin Si le das, vienen tres arpones
+L 0x9500 c_bala Hiere al pez, mata, y se quita al dar
+L 0x9526 c_ayudante Al tocarlo, arregla lo que se habia quemado
+L 0x9551 c_buzo Hiere al pez, mata, y aguanta veinte balas
+L 0x957E le_dan_y_gira Aguanta veinte balas; cada una lo hace volverse
+L 0x95B9 c_estalla Si le da una bala, estalla y suma puntos
+L 0x9604 hiere_al_pez Si toca al pez, le quita vida; a cero, se acaba
+L 0x961B le_da_una_bala Acarreo si le da una de las cinco; IY, cual
+L 0x9640 le_da_una_bala_1 La prueba, con esa bala
+L 0x9678 heroina_aterriza La postura de llegar al suelo
+L 0x96A6 nada_2 Un ret: no hace nada
+L 0x96A7 heroina_otra_postura Segun el lado
+L 0x96B8 heroina_muriendo La nube y las burbujas
+L 0x96BF nada_3 Un ret: no hace nada
+L 0x96C7 buzo_1 Sube y baja
+L 0x96CA buzo_2 Esquiva
+L 0x96CD buzo_3 Dispara
+L 0x96D0 buzo_4 Se coloca
+L 0x96D9 pinta_letra Una letra en el bufer: normal, o el doble de alta
+L 0x9701 letra_a_vram Una letra en la pantalla
+L 0x9711 vram_8 Escribe 8 bytes de HL en la VRAM, en DE
+L 0x9720 vram_8_bucle Los 8 bytes
+L 0x9728 copia_8 Ocho bytes de HL a DE
+L 0x9739 letra_media La letra HL pintada medio caracter a la derecha: 4 pixeles en el byte DE y 4 en el siguiente
+L 0x9740 letra_media_fila Una fila de la letra corrida 4 pixeles
+L 0x9767 pinta_8_girado Pinta 8 filas de DE en el bufer HL con las mitades de cada byte cambiadas: mascara C, color B
+L 0x97CF pinta_8 Pinta 8 filas de DE en el bufer HL: lo de HL se queda con la mascara C y se le suma el dibujo con B
+L 0x9817 vuelca El bufer a la pantalla: 16 filas
+L 0x983F vuelca_deprisa Lo mismo, con 256 outi seguidos por fila
+L 0x9883 pon_sistema La interrupcion y la pantalla
+L 0x988B pon_interrupcion Los ganchos de la interrupcion
+L 0x98AC en_cada_cuadro El gancho: cuenta el cuadro y toca la musica
+L 0x98BC quita_gancho Vuelve a poner los cinco ret de la BIOS; nadie la llama
+L 0x98C9 interrupcion Guarda todo y llama a la rutina 0x0038 de la BIOS
+L 0x98ED escribe_psg Escribe C en el registro A del PSG
+L 0x98F5 tecla NZ si esta pulsada la tecla E (mascara) de la fila A del teclado
+L 0x9914 lee_mandos Las teclas, el cursor y las dos palancas, en un byte
+L 0x993D lee_teclas A = las teclas de la tabla HL (cuantas, y por cada una mascara y fila): la primera en el bit alto
+L 0x995B suma_direccion Los bits de una direccion de la palanca
+L 0x996A boton_pulsado El boton del mando: bit 4 (disparo)
+L 0x9972 nada ret
+L 0x997B pon_pantalla SCREEN 2, sprites de 16 y los colores
+L 0x9981 pantalla El borde negro, SCREEN 2, los dibujos a cero y los colores en gris sobre negro
+L 0x99BD llama_bios Llama a la rutina IX de la BIOS (CALSLT con la ranura de EXPTBL): la pagina 0 tiene el juego
+L 0x99CF rectangulo_del_bufer Llena con A un rectangulo; B va en medias columnas
+L 0x99E5 rectangulo_lleno Llena con A, B columnas de C lineas
+L 0x99FB borra_ventana Las 16 filas, en negro
+L 0x9A05 dibuja_marco El tercio de abajo: dibujos y colores
+L 0x9A1B a_la_vram BC bytes de HL a la direccion DE
+L 0x9A27 copia_vram_byte Copia un byte
+L 0x9A32 vram_1 Escribe A en la VRAM, en HL
+L 0x9A45 siguiente_columna La direccion de VRAM del caracter de la derecha (8 bytes mas, con la fila dentro)
+L 0x9A66 pinta_calor La barra de la mochila
+L 0x9A6F pinta_vidas Las dos barras: la del pez y la de la heroina
+L 0x9A7E pinta_barra Una barra de veinte rayas
+L 0x9A92 pinta_raya Una raya: encendida o apagada
+L 0x9AD2 pinta_calor_arma La barra del arma, de izquierda a derecha
+L 0x9B14 en_esa_linea Lo pinta DE lineas mas abajo
+L 0x9B19 pinta_eclipse El sol, y la luna que se le acerca
+L 0x9B3B pinta_astro Un dibujo de los del marcador
+L 0x9B50 borra_eclipse Su recuadro, en negro
+L 0x9BA0 fila_a_la_vram Una fila de un dibujo, sobre lo que haya
+L 0x9C89 vuelca_una_fila 256 outi seguidos
+L 0xA2C8 toca_musica Toca una musica: los guiones HL, DE y BC en los canales 0, 1 y 2 (borra los tres y el ruido)
+L 0xA327 prepara_canal Pone el guion HL en el canal A: envolventes vacias, pila, en marcha
+L 0xA37B toca Un cuadro de los tres canales y lo que dan, al PSG
+L 0xA3A2 al_psg Volumen y tono de cada canal al PSG (canal 0 -> C, 1 -> B, 2 -> A), el mezclador y el ruido
+L 0xA423 canal Un cuadro del canal IX (A = 1-3): si suena, envolventes; si se acabo la nota, lee el guion
+L 0xA459 envolvente_volumen El volumen: cada (ix+0A)+1 cuadros suma al volumen el siguiente paso de su tabla
+L 0xA49F envolvente_tono El tono: cada (ix+10)+1 cuadros suma al periodo el siguiente paso de su tabla (con signo)
+L 0xA4F0 orden La orden que toca de la partitura, y salta a ella
+L 0xA503 o_fin El canal se calla
+L 0xA50D o_llama Toca un trozo aparte, y vuelve
+L 0xA51E o_nota Una nota: periodo y duracion
+L 0xA565 o_volumen El volumen de las notas
+L 0xA56E o_ruido_fuera El canal, sin ruido
+L 0xA58B o_ruido El canal, con ruido
+L 0xA5A8 o_frec_ruido Lo agudo del ruido
+L 0xA5B3 o_env_volumen Como sube y baja el volumen: velocidad y tabla
+L 0xA5C6 o_env_tono Como sube y baja el tono: velocidad y tabla
+L 0xA5D9 o_salta La partitura sigue en otro sitio
+L 0xA5E5 o_fin_repite_2 Otra vuelta de la repeticion, desde el sitio que diga
+L 0xA5FB o_vuelve Vuelve del trozo aparte; sin trozo, se calla
+L 0xA617 para_canal El canal se para
+L 0xA620 o_psg Escribe en un registro del PSG
+L 0xA621 sigue_guion Avanza el guion un byte
+L 0xA62C sin_guardar Quita de en medio lo que estaba en la pila
+L 0xA62D sigue_tras_orden Guarda por donde va la partitura
+L 0xA635 de_la_pila Saca DE de la pila del canal
+L 0xA646 saca_vuelta Saca DE de la pila del canal
+L 0xA657 o_repite Repite B veces lo que sigue
+L 0xA664 o_fin_repite Otra vuelta, mientras quede cuenta
+L 0xA679 cuenta_a_pila Mete la cuenta B en la pila del canal
+L 0xA688 cuenta_de_pila Saca la cuenta B de la pila del canal
+D 0x0100 0x0103 jp_viejo Un salto al cargador que no se usa: el juego entra en 0x0103
+D 0x0106 0x1114 relleno_1 Sin usar: 0xFF
+D 0x11C1 0x11D1 suelto_1 Preparar algo en 0x8000; nadie lo llama
+D 0x1218 0x1223 suelto_2 Poner las cifras en su sitio; nadie lo llama
+D 0x1223 0x122E letrero_codigo CODIGO
+D 0x122E 0x1239 huecos_codigo Los siete huecos, donde se escribe lo que se teclea
+D 0x1239 0x1240 codigo El bueno: 2414520
+D 0x1240 0x125F teclas_cifras Que tecla es cada cifra
+D 0x1291 0x12C3 menu_de_fases 1 PRIMERA FASE, 2 SEGUNDA FASE y OPERA SOFT; nadie lo escribe
+D 0x13C7 0x13CE suelto_3 Otra tecla recien pulsada; nadie lo llama
+D 0x13E6 0x1447 suelto_4 Copiar trozos y mirar a que lado esta la heroina; nadie lo llama
+D 0x1589 0x158A suelto_5 Un byte que sobra
+D 0x158A 0x15CC figuras Donde estan las posturas de cada tipo
+D 0x15CC 0x3B33 dibujos Las posturas de cada tipo, y los dibujos: ancho, alto, y de cuatro en cuatro puntos: los dos bits iguales a uno, negro; uno solo, blanco; ninguno, transparente
+D 0x4408 0x4462 suelto_6 Correr el contador de puntos a mano; nadie lo llama
+D 0x45E4 0x4679 suelto_7 Copiar una fila con ldi seguidos; nadie lo llama
+D 0x475A 0x488A filas_del_bufer Donde empieza cada linea en el bufer
+D 0x488A 0x4C8A cuatro_puntos La tinta de cada byte, en su sitio: a la izquierda, a la derecha, y las dos del reves; se entra por el medio
+D 0x4C8A 0x508A mascaras Lo mismo, con lo que tapa
+D 0x508A 0x518A mascaras_dobles Lo que tapa, con un punto de mas a cada lado
+D 0x518A 0x518C a_medias Si cae en media columna, y que dibujo grande toca
+D 0x51EE 0x5200 suelto_8 Cambiar dos trozos de sitio; nadie lo llama
+D 0x5233 0x524A suelto_9 Sumar o restar a la postura; nadie lo llama
+D 0x5270 0x529E suelto_10 Mirar si la heroina esta cerca; nadie lo llama
+D 0x52B3 0x52B8 resto_52B3 Un resto al que no llega nadie
+D 0x55A7 0x5602 suelto_11 Crear una ficha con los datos de una lista; nadie lo llama
+D 0x5617 0x562D suelto_12 Soltar a alguien mirando hacia la heroina; nadie lo llama
+D 0x5785 0x585E suelto_13 Andar a saltos, y lo que sigue; nadie lo llama
+D 0x5865 0x597B suelto_14 Trepar, caer y perseguir; nadie lo llama
+D 0x59C9 0x59EA puntos_por_tipo Tipo y puntos; 0xFF acaba
+D 0x59EA 0x59FB teclas Las ocho teclas: Q, A, O, P, espacio, BS, STOP y F2
+D 0x59FB 0x5C84 lista_del_nivel Los 162 que salen: tipo, Y y X
+D 0x5C84 0x5CDC letrero_teclas Las teclas del titulo y OPERA SOFT
+D 0x5CDC 0x5CE8 letrero_nombre SOL NEGRO
+D 0x5CE8 0x5D11 letrero_fase FASE, y PRIMERA, SEGUNDA y TERCERA; nadie los escribe
+D 0x5D11 0x5D51 medidas_del_tipo Alto y ancho para chocar de cada tipo
+D 0x5D51 0x5DF1 recorridos Los caminos de la oleada: velocidad en Y y en X; 0x80 acaba
+D 0x5DF1 0x5E5B animaciones Las animaciones: velocidad y de que postura a cual, por cada lado
+D 0x5E9D 0x5EB3 suelto_15 Volverse y esperar; nadie lo llama
+D 0x6077 0x6098 empiezan_tipos Que rutina empieza cada tipo
+D 0x609D 0x60BE nadan_tipos Que rutina mueve a cada tipo
+D 0x617A 0x61A2 empiezan_ataca Los dos que empiezan hacia la izquierda; se llega por la tabla
+D 0x61DF 0x61F3 empieza_despacio Lo mismo, para otros tipos
+D 0x6230 0x6244 empieza_gamba Lo mismo, para las gambas
+D 0x6306 0x630B t_planta_d Los datos de t_planta: se estira cuando la heroina pasa cerca
+D 0x6461 0x6465 un_arpon_d Los datos de un_arpon: a su altura, desde la derecha
+D 0x665D 0x6708 oleadas De cada tramo: por donde van, de que tipo son y a que altura; y unas rutinas de andar que nadie llama
+D 0x6711 0x6735 suelto_16 Mas rutinas de andar; nadie las llama
+D 0x6762 0x6774 suelto_17 Animar y quitarse, dos veces; nadie lo llama
+D 0x6808 0x6810 suelto_18 Colocarse y volver al estado cero; nadie lo llama
+D 0x68E5 0x6CCD aparcados Aqui se apuntan los que estan fuera de la vista; en la cinta, 0xFF
+D 0x6D36 0x6D4F dibujos_grandes Los del titulo: sus posturas y donde van
+D 0x6E23 0x7199 suelos Los suelos y paredes de cada trozo del nivel: X, X, Y, Y y clase
+D 0x7199 0x719A sin_decorados Un 0xFF: aqui ningun decorado tapa a los personajes
+D 0x719A 0x71F8 tramos Entre que dos paredes esta cada trozo
+D 0x71F8 0x7240 sitios Los sitios donde pasa algo: altura, X y rutina; de la heroina y del pez
+D 0x7240 0x7251 puntos_de_control X, Y y marcas
+D 0x73C5 0x73D7 efectos Los seis efectos: numero, y su partitura
+D 0x752C 0x753A suelto_19 Acarreo si esta agachada; nadie lo llama
+D 0x7635 0x8725 mapa El nivel: 8 filas de 542 bloques
+D 0x8725 0x8A21 bloques Los bloques: cuatro caracteres cada uno
+D 0x8A21 0x9221 caracteres Los caracteres del fondo, ocho bytes cada uno
+D 0x9221 0x9271 cifras Las diez cifras
+D 0x9271 0x9349 letras Las letras, y el punto
+D 0x9349 0x9430 tipos Los 33 tipos, siete bytes: margen, la rutina de sus choques, la suya y la tabla de sus estados
+D 0x94F4 0x9500 suelto_20 Choques que nadie usa
+D 0x9658 0x9678 estados Las rutinas de cada estado de la heroina
+D 0x96D3 0x96D9 suelto_21 Un resto de otra rutina
+D 0x9900 0x9914 suelto_22 Mirar otras tres teclas; nadie lo llama
+D 0x9973 0x997B direcciones Los bits de cada direccion de la palanca
+D 0x99BC 0x99BD resto_99BC Un resto al que no llega nadie
+D 0x9A31 0x9A32 resto_9A31 Un resto al que no llega nadie
+D 0x9A51 0x9A66 suelto_23 Esperas por cuadros; nadie las llama
+D 0x9AB4 0x9AD2 suelto_24 La raya de la otra barra; nadie lo llama
+D 0x9B4F 0x9B50 resto_9B4F Un resto al que no llega nadie
+D 0x9BF8 0x9BF9 suelto_25 Un ret que sobra
+D 0x9BF9 0x9C05 franjas_arma Los colores de la barra del arma, encendida y apagada
+D 0x9C05 0x9C89 rayas_de_las_barras Donde va cada raya de las tres barras, en los colores de la pantalla
+D 0x9E8A 0x9E8B deprisa Volcar despacio o deprisa
+D 0x9E8B 0x9F8B pila Sitio para la pila; en la cinta, 0xFF
+D 0x9F8B 0x9FF1 efectos_datos Los seis efectos
+D 0x9FF1 0xA2A9 musica_datos La musica del titulo, en tres voces
+D 0xA2A9 0xA2C7 ordenes Las rutinas de las quince ordenes de la partitura
+D 0xA2C7 0xA2C8 envolvente_vacia Una envolvente que no hace nada
+D 0xA2F5 0xA327 suelto_26 Tocar un efecto en el primer canal callado; nadie lo llama
+D 0xA697 0xAA97 marco_dibujos El tercio de abajo, los dibujos
+D 0xAA97 0xAE97 marco_colores El tercio de abajo, los colores
+D 0xAE97 0xB000 memoria Aqui empiezan las variables, las fichas y la tira del fondo; en la cinta, 0xFF
+C 0x9C89 los ocho puntos de la columna 1
+C 0x9C99 los ocho puntos de la columna 2
+C 0x9CA9 los ocho puntos de la columna 3
+C 0x9CB9 los ocho puntos de la columna 4
+C 0x9CC9 los ocho puntos de la columna 5
+C 0x9CD9 los ocho puntos de la columna 6
+C 0x9CE9 los ocho puntos de la columna 7
+C 0x9CF9 los ocho puntos de la columna 8
+C 0x9D09 los ocho puntos de la columna 9
+C 0x9D19 los ocho puntos de la columna 10
+C 0x9D29 los ocho puntos de la columna 11
+C 0x9D39 los ocho puntos de la columna 12
+C 0x9D49 los ocho puntos de la columna 13
+C 0x9D59 los ocho puntos de la columna 14
+C 0x9D69 los ocho puntos de la columna 15
+C 0x9D79 los ocho puntos de la columna 16
+C 0x9D89 los ocho puntos de la columna 17
+C 0x9D99 los ocho puntos de la columna 18
+C 0x9DA9 los ocho puntos de la columna 19
+C 0x9DB9 los ocho puntos de la columna 20
+C 0x9DC9 los ocho puntos de la columna 21
+C 0x9DD9 los ocho puntos de la columna 22
+C 0x9DE9 los ocho puntos de la columna 23
+C 0x9DF9 los ocho puntos de la columna 24
+C 0x9E09 los ocho puntos de la columna 25
+C 0x9E19 los ocho puntos de la columna 26
+C 0x9E29 los ocho puntos de la columna 27
+C 0x9E39 los ocho puntos de la columna 28
+C 0x9E49 los ocho puntos de la columna 29
+C 0x9E59 los ocho puntos de la columna 30
+C 0x9E69 los ocho puntos de la columna 31
+C 0x9E79 los ocho puntos de la columna 32
+C 0x1217 vacio: para las llamadas que no tienen que hacer nada
+C 0x3D0B por 4, y con el que se suma despues, por 5
+C 0x3D0C cinco bytes por pieza: sitio y dibujo
+C 0x401A la columna impar y la par se turnan hasta acabar la fila
+C 0x96A6 vacio: para las llamadas que no tienen que hacer nada
+C 0x9972 vacio: para las llamadas que no tienen que hacer nada
+C 0x9BCA la columna impar y la par se turnan hasta acabar la fila

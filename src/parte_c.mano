@@ -1,0 +1,187 @@
+# Sol Negro, parte c: lo escrito a mano
+L 0x0103 salto_al_arranque El cargador entra por aqui
+L 0x1214 arranque Variables, pantalla y musica; no vuelve
+L 0x1235 vuelta Las teclas, los personajes y el texto
+L 0x123B un_paso_del_juego Mueve, desplaza la ventana, pinta y vuelca
+L 0x124C mira_el_texto Si ya toca, corre el texto
+L 0x128F variables_a_cero Las variables, a cero
+L 0x12B3 crea_objetos Recorre la lista: a la vista, a una ficha
+L 0x12BB crea_objetos_desde Crea los objetos de la lista IY a partir de la ficha IX
+L 0x12EF crea_objeto Llena la ficha de 16 bytes del objeto IX con la entrada IY de la lista
+L 0x1314 siguiente_de_lista Siguiente entrada de la lista de objetos (4 bytes)
+L 0x131B fin_aparcados Cierra la lista de aparcados
+L 0x131E aparca_derecha Lo apunta en su ficha y lo copia
+L 0x1328 copia_a_aparcados Marca, tipo, Y y X, en la lista de aparcados
+L 0x1341 vacia_objetos Todas las fichas a cero, y las marcas de fin
+L 0x1358 nada_1 Un ret: no hace nada
+L 0x1359 musica_del_final Las tres voces
+L 0x135C musica_hl Toca tres partituras; aqui se entra por delante
+L 0x1371 borra_variables Las variables y las fichas, a cero
+L 0x13AE t_corazon Late y crece
+L 0x13BE corazon_se_acercan Ya grande, cuatro veces; y empieza el texto
+L 0x13D8 corazon_se_besan Cuarenta veces
+L 0x13E7 corazon_sigue Lo mismo, para siempre
+L 0x13EE t_charly El ultimo que asoma: cuando se acaban los besos
+L 0x13F9 t_rafa El segundo: cuando quedan diez besos
+L 0x140A t_gonzo El primero: cuando quedan veinte besos
+L 0x141B charly_llora La animacion
+L 0x1422 rafa_llora La animacion
+L 0x1429 gonzo_mira La animacion
+L 0x40B9 dibuja_todo Mueve, borra, pinta y vuelca
+L 0x40C5 borra_todo El bufer, en negro
+L 0x40D7 pinta_objetos Pinta los objetos de atras adelante: borra los marcados y pinta los que estan en uso
+L 0x4101 pinta_uno Un personaje: su dibujo, sencillo o por piezas
+L 0x4134 pieza_n HL + 5*(B-1): la pieza B de la lista
+L 0x413F compuesto Un dibujo compuesto: el primero y luego (ix+6) piezas de 5 bytes (dy, dx, dx girado, dibujo)
+L 0x415C pinta_pieza Una pieza del dibujo compuesto: su posicion relativa y su dibujo
+L 0x41B3 pinta_dibujo Pinta el dibujo HL (B alto, C ancho) en: recorta, apunta el rectangulo sucio y lo pinta
+L 0x422E fuera_de_pantalla Fuera: se marca con el bit 6
+L 0x4237 apunta_sucio Apunta el rectangulo del dibujo para repintarle el fondo; cuarenta como mucho
+L 0x4257 rectangulo Los 4 bytes del rectangulo: fila, columna, columnas y filas
+L 0x4280 direccion_del_bufer DE, donde caen en el bufer la fila B y la columna C
+L 0x4293 direccion_vram_col + 8 por columna
+L 0x42AD busca_dibujo HL, el dibujo C del tipo L; el bit 15 dice que va del reves
+L 0x42CD tamano_dibujo B y C, ancho y alto del dibujo; con 0x7F, el alto lo dice la ficha
+L 0x42DA recorta Acarreo si el dibujo no se ve; si no, deja apuntado lo que se ve
+L 0x42E0 recorta_x El recorte en horizontal contra el fondo
+L 0x4341 recorta_y El recorte en vertical
+L 0x43A9 pinta_recortado Pinta en el bufer el trozo visible del dibujo, fila a fila
+L 0x43DC pinta_fila Una fila del dibujo: mascara y dibujo por medias columnas (o al reves si esta girado)
+L 0x4432 fila_corrida Una fila de un dibujo que cae a medias entre dos bytes
+L 0x4483 fila_corrida_reves Lo mismo, dada la vuelta
+L 0x44D4 fila_del_reves Una fila del dibujo, dada la vuelta
+L 0x4523 byte_de_la_derecha HL, el byte de al lado en el bufer
+L 0x4532 byte_de_la_izquierda HL, el byte de antes
+L 0x46ED fila_a_la_izquierda Toda la fila, cuatro puntos a la izquierda
+L 0x5250 multiplica HL = A * DE
+L 0x5296 anima Un paso de la animacion: dibujos de C a B-1, uno cada E+1 cuadros (ix+3); acarreo al acabar
+L 0x52BF paso_anim Cuenta los cuadros del dibujo y pasa al siguiente
+L 0x562E mueve_a_todos Recorre las fichas y mueve a cada uno
+L 0x5653 objeto Un objeto: los que dependen de estar en pantalla, el manejador de cada cuadro y el de su estado
+L 0x569A cada_cuadro El manejador de cada cuadro del tipo (salvo con el bit 5)
+L 0x569F llama_a_su_rutina Salta a la de IY
+L 0x56AD salta_hl jp (hl)
+L 0x56B9 aparca_objeto Al salir de la vista, vuelve a la lista de aparcados y deja la ficha
+L 0x56CF guarda_ficha Apunta en la lista donde se ha quedado
+L 0x56FC su_aparcado HL, su sitio en la lista de aparcados; Z si no tiene
+L 0x5705 a_la_vista Acarreo si la X HL esta fuera de la pantalla mas A a cada lado
+L 0x5714 a_la_vista_der El margen izquierdo en BC y el derecho (64 de pantalla + A) en DE
+L 0x5729 sus_datos IY, los siete bytes de su tipo
+L 0x572C datos_del_tipo Lo mismo, del tipo L
+L 0x5741 anima_y_acaba Un paso de la animacion; con acarreo, no ha acabado
+L 0x577E segun_el_lado_c La postura del lado al que mira
+L 0x57F5 anima_c_veces La animacion entera, C veces; con acarreo, ha acabado
+L 0x580D segun_el_lado Dos posturas mas alla si mira a la izquierda
+L 0x5815 anima_c La animacion C del descriptor IY (velocidad, primer y ultimo dibujo)
+L 0x5B40 nada_2 Un ret: no hace nada
+L 0x5BFE corre_el_texto La linea de texto, media letra a la izquierda; y entra la que toca
+L 0x5C44 dibujo_de_letra Ocho bytes por letra
+L 0x5C64 vram_8 Escribe 8 bytes de HL en la VRAM, en DE
+L 0x5C73 vram_8_bucle Los 8 bytes
+L 0x5C7B texto_acabado No se vuelve a empezar
+L 0x5C8C mete_media_letra La mitad que toca, por la derecha
+L 0x5DA3 vuelca El bufer a la pantalla: 17 filas
+L 0x5DC5 pon_sistema La interrupcion y la pantalla
+L 0x5DCD pon_interrupcion Los ganchos de la interrupcion
+L 0x5DEE en_cada_cuadro El gancho: cuenta el cuadro y toca la musica
+L 0x5DFA interrupcion Guarda todo y llama a la rutina 0x0038 de la BIOS
+L 0x5E1E escribe_psg Escribe C en el registro A del PSG
+L 0x5E26 tecla NZ si esta pulsada la tecla E (mascara) de la fila A del teclado
+L 0x5E45 lee_mandos Las teclas, en un byte; aqui no sirven para nada
+L 0x5E71 lee_teclas A = las teclas de la tabla HL (cuantas, y por cada una mascara y fila): la primera en el bit alto
+L 0x5EAF pantalla El borde negro, SCREEN 2, los dibujos a cero y los colores en gris sobre negro
+L 0x5EBB pon_pantalla SCREEN 2, sprites de 16 y la VRAM a cero
+L 0x5EDC llama_bios Llama a la rutina IX de la BIOS (CALSLT con la ranura de EXPTBL): la pagina 0 tiene el juego
+L 0x5EEE rectangulo_del_bufer Llena con A un rectangulo; B va en medias columnas
+L 0x5F04 rectangulo_lleno Llena con A, B columnas de C lineas
+L 0x5F1A borra_ventana Las 17 filas, en negro
+L 0x5F37 siguiente_columna La direccion de VRAM del caracter de la derecha (8 bytes mas, con la fila dentro)
+L 0x5F4B espera_cuadros Cuatro cuadros por vuelta
+L 0x5F57 nada_3 Un ret: no hace nada
+L 0x6DAF toca_musica Toca una musica: los guiones HL, DE y BC en los canales 0, 1 y 2 (borra los tres y el ruido)
+L 0x6E0E prepara_canal Pone el guion HL en el canal A: envolventes vacias, pila, en marcha
+L 0x6E62 toca Un cuadro de los tres canales y lo que dan, al PSG
+L 0x6E89 al_psg Volumen y tono de cada canal al PSG (canal 0 -> C, 1 -> B, 2 -> A), el mezclador y el ruido
+L 0x6F0A canal Un cuadro del canal IX (A = 1-3): si suena, envolventes; si se acabo la nota, lee el guion
+L 0x6F40 envolvente_volumen El volumen: cada (ix+0A)+1 cuadros suma al volumen el siguiente paso de su tabla
+L 0x6F86 envolvente_tono El tono: cada (ix+10)+1 cuadros suma al periodo el siguiente paso de su tabla (con signo)
+L 0x6FD7 orden La orden que toca de la partitura, y salta a ella
+L 0x6FEA o_fin El canal se calla
+L 0x6FF4 o_llama Toca un trozo aparte, y vuelve
+L 0x7005 o_nota Una nota: periodo y duracion
+L 0x704C o_volumen El volumen de las notas
+L 0x7055 o_ruido_fuera El canal, sin ruido
+L 0x7072 o_ruido El canal, con ruido
+L 0x708F o_frec_ruido Lo agudo del ruido
+L 0x709A o_env_volumen Como sube y baja el volumen: velocidad y tabla
+L 0x70AD o_env_tono Como sube y baja el tono: velocidad y tabla
+L 0x70C0 o_salta La partitura sigue en otro sitio
+L 0x70CC o_fin_repite_2 Otra vuelta de la repeticion, desde el sitio que diga
+L 0x70E2 o_vuelve Vuelve del trozo aparte; sin trozo, se calla
+L 0x70FE para_canal El canal se para
+L 0x7107 o_psg Escribe en un registro del PSG
+L 0x7108 sigue_guion Avanza el guion un byte
+L 0x7113 sin_guardar Quita de en medio lo que estaba en la pila
+L 0x7114 sigue_tras_orden Guarda por donde va la partitura
+L 0x711C de_la_pila Saca DE de la pila del canal
+L 0x712D saca_vuelta Saca DE de la pila del canal
+L 0x713E o_repite Repite B veces lo que sigue
+L 0x714B o_fin_repite Otra vuelta, mientras quede cuenta
+L 0x7160 cuenta_a_pila Mete la cuenta B en la pila del canal
+L 0x716F cuenta_de_pila Saca la cuenta B de la pila del canal
+D 0x0100 0x0103 jp_viejo Un salto al cargador que no se usa: el programa entra en 0x0103
+D 0x0106 0x1214 relleno_1 Sin usar: 0xFF
+D 0x1255 0x128F suelto_1 Pausa y teclas recien pulsadas, del juego; nadie lo llama
+D 0x1357 0x1358 resto_1357 Un resto al que no llega nadie
+D 0x1365 0x1371 suelto_2 El silencio; nadie lo llama
+D 0x139C 0x13AE suelto_3 La fase superada, y borrar media ventana; nadie lo llama
+D 0x1430 0x1444 animaciones Las del corazon y las de los tres ninios
+D 0x1444 0x146E figuras Donde estan las posturas de cada uno
+D 0x146E 0x40B9 dibujos Los dibujos: ancho, alto, y de cuatro en cuatro puntos: los dos bits iguales a uno, negro; uno solo, blanco; ninguno, transparente; y los que van por piezas
+D 0x42A1 0x42AD suelto_4 Pasar del bufer a la pantalla; nadie lo llama
+D 0x4543 0x46ED suelto_5 El fondo y los puntos, del juego; nadie lo llama
+D 0x476D 0x47CE suelto_6 Lo que queda de la otra fila; nadie lo llama
+D 0x47CE 0x48FE filas_del_bufer Donde empieza cada linea en el bufer
+D 0x48FE 0x4CFE cuatro_puntos La tinta de cada byte, en su sitio: a la izquierda, a la derecha, y las dos del reves; se entra por el medio
+D 0x4CFE 0x50FE mascaras Lo mismo, con lo que tapa
+D 0x50FE 0x51FE mascaras_dobles Lo que tapa, con un punto de mas a cada lado
+D 0x51FE 0x5200 a_medias Si cae en media columna, y otro que no se usa
+D 0x5200 0x5250 suelto_7 Escribir letreros, del juego; nadie lo llama
+D 0x5263 0x5296 suelto_8 Cambiar dos trozos de sitio, y el azar; nadie lo llama
+D 0x52A8 0x52BF suelto_9 Sumar o restar a la postura; nadie lo llama
+D 0x52E5 0x562E suelto_10 Los suelos, las paredes y los choques, del juego; nadie lo llama
+D 0x574B 0x577E suelto_11 Andar, del juego; nadie lo llama
+D 0x5783 0x57F5 suelto_12 Los recorridos, del juego; nadie lo llama
+D 0x582C 0x5856 suelto_13 Moverse, del juego; nadie lo llama
+D 0x5856 0x5867 teclas Las ocho teclas del juego: aqui no hacen nada
+D 0x5867 0x5878 lista El corazon y los tres ninios: tipo, Y y X
+D 0x5878 0x5882 suelto_14 Restos de otra lista
+D 0x5882 0x5A44 texto_del_final El texto que pasa; 0xFE acaba
+D 0x5A44 0x5A4C hueco Un espacio en blanco
+D 0x5A4C 0x5B24 letras Las letras
+D 0x5B24 0x5B40 tipos Los cuatro tipos, siete bytes: margen, la rutina de sus choques, la suya y la tabla de sus estados
+D 0x5B41 0x5B4D estados Las rutinas de cada estado
+D 0x5B4D 0x5BB4 efectos_datos Los efectos del juego, que aqui no suenan
+D 0x5BB4 0x5BFE suelto_15 Escribir letras, del juego; nadie lo llama
+D 0x5CB4 0x5DA3 suelto_16 Pintar caracteres, del juego; nadie lo llama
+D 0x5E31 0x5E45 suelto_17 Mirar otras tres teclas; nadie lo llama
+D 0x5E4C 0x5E6E suelto_18 Las palancas y el cursor; nadie lo llama
+D 0x5E8F 0x5EAF suelto_19 Sumar una direccion; nadie lo llama
+D 0x5EDB 0x5EDC resto_5EDB Un resto al que no llega nadie
+D 0x5F24 0x5F37 suelto_20 Escribir un byte en la VRAM; nadie lo llama
+D 0x5F43 0x5F4B suelto_21 Una espera larga; nadie la llama
+D 0x5F58 0x602D suelto_22 El marcador del juego; nadie lo llama
+D 0x602D 0x60B2 rayas_de_las_barras Donde iba cada raya de las barras
+D 0x60B2 0x62B2 linea_de_texto La linea que pasa por abajo, y la columna que entra
+D 0x62B2 0x6D90 musica_datos La musica del final, en tres voces
+D 0x6D90 0x6DAE ordenes Las rutinas de las quince ordenes de la partitura
+D 0x6DAE 0x6DAF envolvente_vacia Una envolvente que no hace nada
+D 0x6DDC 0x6E0E suelto_23 Tocar un efecto en el primer canal callado; nadie lo llama
+D 0x717E 0x8000 memoria Las variables y las fichas; en la cinta, 0xFF
+C 0x1358 vacio: para las llamadas que no tienen que hacer nada
+C 0x4136 por 4, y con el que se suma despues, por 5
+C 0x4137 cinco bytes por pieza: sitio y dibujo
+C 0x4468 la columna impar y la par se turnan hasta acabar la fila
+C 0x44B9 la columna impar y la par se turnan hasta acabar la fila
+C 0x5B40 vacio: para las llamadas que no tienen que hacer nada
+C 0x5F57 vacio: para las llamadas que no tienen que hacer nada

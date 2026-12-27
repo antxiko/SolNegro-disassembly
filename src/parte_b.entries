@@ -1,0 +1,62 @@
+0x0103  # el cargador salta aqui
+0x5E5B  # tipo 27, rutina
+0x5EB3  # tipo 2, rutina
+0x5EF7  # tipo 3, rutina
+0x5F05  # tipo 4, rutina
+0x5F55  # tipo 1, rutina
+0x5FA0  # tipo 6, rutina
+0x6038  # tipo 8, rutina
+0x6244  # tipo 11, rutina
+0x624B  # tipo 12, rutina
+0x6293  # tipo 15, rutina
+0x62D6  # tipo 16, rutina
+0x630B  # tipo 18, rutina
+0x6331  # tipo 19, rutina
+0x6358  # tipo 25, rutina
+0x637F  # tipo 28, rutina
+0x63C9  # tipo 29, rutina
+0x7251  # tipo 0, rutina
+0x9430  # tipo 0, antes de su estado
+0x949A  # tipo 8, antes de su estado
+0x949D  # tipo 28, antes de su estado
+0x94A0  # tipo 18, antes de su estado
+0x94A7  # tipo 6, antes de su estado
+0x94BE  # tipo 12, antes de su estado
+0x94D4  # tipo 15, antes de su estado
+0x94ED  # tipo 17, antes de su estado
+0x9500  # tipo 26, antes de su estado
+0x9526  # tipo 4, antes de su estado
+0x9551  # tipo 27, antes de su estado
+0x96A6  # tipo 2, antes de su estado
+0x98AC  # gancho
+0x98C9  # la interrupcion
+0x60CE  # segun el tipo 17, de 0x6098
+0x60F1  # segun el tipo 24, de 0x6098
+0x6114  # segun el tipo 21, de 0x6098
+0x61BC  # segun el tipo 10, de 0x6098
+0x61F3  # segun el tipo 13, de 0x6098
+0x64CA  # sitio del tipo 0
+0x6CCD  # sitio del tipo 1
+0x9678  # estado, de la tabla 0x9658
+0x96A7  # estado, de la tabla 0x9658
+0x96B8  # estado, de la tabla 0x9658
+0x96BF  # estado, de la tabla 0x9658
+0x96C7  # estado, de la tabla 0x96BF
+0x96CA  # estado, de la tabla 0x96BF
+0x96CD  # estado, de la tabla 0x96BF
+0x96D0  # estado, de la tabla 0x96BF
+0xA503  # orden 0 de la partitura
+0xA50D  # orden 1 de la partitura
+0xA51E  # orden 2 de la partitura
+0xA565  # orden 3 de la partitura
+0xA56E  # orden 5 de la partitura
+0xA58B  # orden 4 de la partitura
+0xA5A8  # orden 6 de la partitura
+0xA5B3  # orden 7 de la partitura
+0xA5C6  # orden 8 de la partitura
+0xA5D9  # orden 9 de la partitura
+0xA5E5  # orden 14 de la partitura
+0xA5FB  # orden 10 de la partitura
+0xA620  # orden 11 de la partitura
+0xA657  # orden 12 de la partitura
+0xA664  # orden 13 de la partitura

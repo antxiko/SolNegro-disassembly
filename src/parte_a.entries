@@ -1,0 +1,70 @@
+0x0103  # el cargador salta aqui
+0x3A89  # tipo 0, rutina
+0x5DAD  # tipo 4, rutina
+0x5DEB  # tipo 2, antes de su estado
+0x5E09  # tipo 8, rutina
+0x5FD1  # tipo 3, rutina
+0x6015  # tipo 1, rutina
+0x608F  # tipo 12, rutina
+0x6136  # tipo 13, rutina
+0x61CE  # tipo 14, rutina
+0x61DC  # tipo 15, rutina
+0x6229  # tipo 17, rutina
+0x62AF  # tipo 6, rutina
+0x62E8  # tipo 22, rutina
+0x63AA  # tipo 23, rutina
+0x63D4  # tipo 24, rutina
+0x6409  # tipo 26, rutina
+0x643B  # tipo 27, rutina
+0x8BA4  # tipo 0, antes de su estado
+0x8C54  # tipo 8, antes de su estado
+0x8C6B  # tipo 13, antes de su estado
+0x8C6E  # tipo 15, antes de su estado
+0x8C75  # tipo 22, antes de su estado
+0x8CB7  # tipo 4, antes de su estado
+0x8CE7  # tipo 3, antes de su estado
+0x8D0D  # tipo 9, antes de su estado
+0x8D18  # tipo 12, antes de su estado
+0x8D24  # tipo 17, antes de su estado
+0x8E13  # tipo 2, rutina
+0x9709  # gancho
+0x9726  # la interrupcion
+0x15FC  # sitio del tipo 1
+0x1654  # sitio del tipo 1
+0x5DFC  # sitio del tipo 0
+0x5E7E  # segun el tipo 8, de 0x5E5D
+0x5EB5  # segun el tipo 8, de 0x5E4C
+0x5ECD  # segun el tipo 9, de 0x5E5D
+0x5F33  # segun el tipo 9, de 0x5E4C
+0x5F47  # segun el tipo 10, de 0x5E4C
+0x5F5B  # segun el tipo 10, de 0x5E5D
+0x5F92  # segun el tipo 19, de 0x5E4C
+0x5FA6  # segun el tipo 19, de 0x5E5D
+0x6420  # estado, de la tabla 0x8E1E
+0x642E  # estado, de la tabla 0x8E1E
+0x6449  # estado, de la tabla 0x8E22
+0x6459  # estado, de la tabla 0x8E22
+0x6487  # sitio del tipo 0
+0x667B  # estado, de la tabla 0x8E14
+0x66C6  # estado, de la tabla 0x8E16
+0x6704  # estado, de la tabla 0x8E16
+0x679B  # estado, de la tabla 0x8E16
+0x67FD  # estado, de la tabla 0x8E16
+0x8C0E  # sitio del tipo 1
+0x8C2D  # sitio del tipo 1
+0x8C38  # sitio del tipo 1
+0x9338  # orden 0 de la partitura
+0x9342  # orden 1 de la partitura
+0x9353  # orden 2 de la partitura
+0x939A  # orden 3 de la partitura
+0x93A3  # orden 5 de la partitura
+0x93C0  # orden 4 de la partitura
+0x93DD  # orden 6 de la partitura
+0x93E8  # orden 7 de la partitura
+0x93FB  # orden 8 de la partitura
+0x940E  # orden 9 de la partitura
+0x941A  # orden 14 de la partitura
+0x9430  # orden 10 de la partitura
+0x9455  # orden 11 de la partitura
+0x948C  # orden 12 de la partitura
+0x9499  # orden 13 de la partitura

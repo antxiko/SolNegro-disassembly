@@ -1,0 +1,214 @@
+{
+ "bios": {
+  "56": "FILVRM: llena un trozo de VRAM",
+  "5c": "LDIRVM: de la memoria a la VRAM",
+  "5f": "CHGMOD: cambia de pantalla",
+  "62": "CHGCLR: cambia los colores",
+  "141": "SNSMAT: una fila del teclado",
+  "d5": "GTSTCK: la palanca",
+  "d8": "GTTRIG: el disparo",
+  "1c": "CALSLT: llama a la BIOS"
+ },
+ "clase": {
+  "717e": "mando",
+  "717f": "mando",
+  "7333": "marcas",
+  "7335": "estado"
+ },
+ "campo": {
+  "0": "marcas",
+  "1": "lado",
+  "a": "tipo",
+  "2": "estado"
+ },
+ "enum": {
+  "tipo": {
+   "0": "el corazon",
+   "1": "Charly",
+   "2": "Rafa",
+   "3": "Gonzo"
+  }
+ },
+ "bits": {
+  "llave": {
+   "0": "el halcon va suelto",
+   "1": "tiene la llave"
+  },
+  "final": {
+   "7": "toca la escena final",
+   "6": "ya esta montada"
+  },
+  "muerte": {
+   "1": "la han matado",
+   "2": "se la traga la arena",
+   "4": "ya toca el suelo"
+  },
+  "mando": {
+   "0": "arriba",
+   "1": "abajo",
+   "2": "izquierda",
+   "3": "derecha",
+   "4": "disparo",
+   "5": "abandonar",
+   "6": "parar",
+   "7": "F2, que no hace nada"
+  },
+  "marcas": {
+   "7": "viva",
+   "6": "no se ve",
+   "5": "parada",
+   "4": "va por detras del decorado",
+   "3": "vuelve a salir donde al principio",
+   "2": "hay que quitarla",
+   "1": "se quita al salir de la vista",
+   "0": "tiene sitio entre los aparcados"
+  },
+  "marcas0": {
+   "7": "viva",
+   "6": "no se ve",
+   "5": "parada",
+   "4": "va por detras del decorado",
+   "3": "vuelve a salir donde al principio",
+   "2": "hay que quitarla",
+   "1": "se quita al salir de la vista",
+   "0": "no le pueden dar"
+  },
+  "lado": {
+   "7": "da con la cabeza",
+   "6": "pisa suelo",
+   "5": "pared a la derecha",
+   "4": "pared a la izquierda",
+   "3": "ya ha empezado",
+   "2": "mira a la izquierda",
+   "1": "no mira los suelos"
+  },
+  "estado": {},
+  "tipo": {}
+ },
+ "param": {
+  "5250": {
+   "A": "por cuanto",
+   "DE": "lo que se multiplica"
+  },
+  "6e0e": {
+   "A": "en que canal",
+   "HL": "la partitura"
+  },
+  "6daf": {
+   "HL": "la partitura del canal A",
+   "DE": "la del canal B",
+   "BC": "la del canal C"
+  },
+  "135c": {
+   "HL": "la partitura del canal A",
+   "DE": "la del canal B",
+   "BC": "la del canal C"
+  },
+  "5e1e": {
+   "A": "registro del PSG",
+   "C": "valor"
+  },
+  "5e26": {
+   "A": "fila del teclado",
+   "E": "bit de la tecla"
+  },
+  "4280": {
+   "B": "fila",
+   "C": "columna"
+  },
+  "42ad": {
+   "L": "tipo",
+   "C": "postura"
+  },
+  "41b3": {
+   "HL": "el dibujo",
+   "BC": "sus medidas"
+  },
+  "5815": {
+   "IY": "la animacion",
+   "C": "que lado"
+  },
+  "580d": {
+   "IY": "la animacion",
+   "C": "que animacion"
+  },
+  "5741": {
+   "IY": "la animacion"
+  },
+  "57f5": {
+   "IY": "la animacion",
+   "C": "cuantas veces"
+  },
+  "5eee": {
+   "HL": "donde",
+   "A": "con que",
+   "B": "medias columnas",
+   "C": "lineas"
+  },
+  "5f04": {
+   "HL": "donde",
+   "A": "con que",
+   "B": "columnas",
+   "C": "lineas"
+  },
+  "5c64": {
+   "HL": "ocho bytes",
+   "DE": "direccion de la VRAM"
+  },
+  "572c": {
+   "L": "tipo"
+  },
+  "5705": {
+   "A": "cuanto puede salirse",
+   "HL": "su X"
+  },
+  "5c44": {
+   "A": "la letra"
+  },
+  "5edc": {
+   "IX": "que rutina"
+  },
+  "12bb": {
+   "IY": "la lista",
+   "IX": "la primera ficha",
+   "HL": "los aparcados"
+  },
+  "5e71": {
+   "HL": "que teclas se miran"
+  },
+  "46ed": {
+   "HL": "el final de la fila",
+   "BC": "lo que hay de una columna a otra"
+  },
+  "7160": {
+   "B": "la cuenta"
+  }
+ },
+ "deja": {
+  "5250": {
+   "HL": "el producto"
+  },
+  "4280": {
+   "DE": "direccion en el bufer"
+  },
+  "42ad": {
+   "HL": "el dibujo",
+   "BC": "sus medidas"
+  },
+  "56fc": {
+   "HL": "su sitio entre los aparcados"
+  },
+  "5c44": {
+   "HL": "su dibujo"
+  },
+  "716f": {
+   "B": "la cuenta"
+  },
+  "711c": {
+   "DE": "por donde iba"
+  },
+  "712d": {
+   "DE": "por donde iba"
+  }
+ }
+}

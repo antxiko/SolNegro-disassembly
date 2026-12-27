@@ -1,0 +1,389 @@
+{
+ "bios": {
+  "56": "FILVRM: llena un trozo de VRAM",
+  "5c": "LDIRVM: de la memoria a la VRAM",
+  "5f": "CHGMOD: cambia de pantalla",
+  "62": "CHGCLR: cambia los colores",
+  "141": "SNSMAT: una fila del teclado",
+  "d5": "GTSTCK: la palanca",
+  "d8": "GTTRIG: el disparo",
+  "1c": "CALSLT: llama a la BIOS"
+ },
+ "clase": {
+  "9deb": "mando",
+  "9dec": "mando",
+  "9f87": "marcas0",
+  "9f88": "lado",
+  "9f89": "estado",
+  "9e1f": "llave",
+  "9def": "final"
+ },
+ "campo": {
+  "0": "marcas",
+  "1": "lado",
+  "a": "tipo",
+  "2": "estado"
+ },
+ "enum": {
+  "tipo": {
+   "0": "el heroe",
+   "1": "el halcon",
+   "2": "la llave",
+   "3": "una bala",
+   "4": "el tirador",
+   "5": "otro heroe",
+   "6": "el humo",
+   "7": "nada",
+   "8": "la bola",
+   "9": "el volador",
+   "a": "la mandibula",
+   "b": "la bala del heroe",
+   "c": "el volador de la oleada",
+   "d": "el ojo",
+   "e": "el estallido",
+   "f": "el gusano",
+   "10": "el ojo de la oleada",
+   "11": "el mecanico",
+   "12": "Gonzo",
+   "13": "el mosquito",
+   "14": "un bicho de la oleada",
+   "15": "otro bicho de la oleada",
+   "16": "la columna de abajo",
+   "17": "la columna de arriba",
+   "18": "el barril",
+   "19": "la mano",
+   "1a": "el, al final",
+   "1b": "ella, al final"
+  }
+ },
+ "bits": {
+  "llave": {
+   "0": "el halcon va suelto",
+   "1": "tiene la llave"
+  },
+  "final": {
+   "7": "toca la escena final",
+   "6": "ya esta montada"
+  },
+  "muerte": {
+   "1": "la han matado",
+   "2": "se la traga la arena",
+   "4": "ya toca el suelo"
+  },
+  "mando": {
+   "0": "arriba",
+   "1": "abajo",
+   "2": "izquierda",
+   "3": "derecha",
+   "4": "disparo",
+   "5": "abandonar",
+   "6": "parar",
+   "7": "F2, que no hace nada"
+  },
+  "marcas": {
+   "7": "viva",
+   "6": "no se ve",
+   "5": "parada",
+   "4": "va por detras del decorado",
+   "3": "vuelve a salir donde al principio",
+   "2": "hay que quitarla",
+   "1": "se quita al salir de la vista",
+   "0": "tiene sitio entre los aparcados"
+  },
+  "marcas0": {
+   "7": "viva",
+   "6": "no se ve",
+   "5": "parada",
+   "4": "va por detras del decorado",
+   "3": "vuelve a salir donde al principio",
+   "2": "hay que quitarla",
+   "1": "se quita al salir de la vista",
+   "0": "no le pueden dar"
+  },
+  "lado": {
+   "7": "da con la cabeza",
+   "6": "pisa suelo",
+   "5": "pared a la derecha",
+   "4": "pared a la izquierda",
+   "3": "ya ha empezado",
+   "2": "mira a la izquierda",
+   "1": "no mira los suelos"
+  },
+  "estado": {},
+  "tipo": {}
+ },
+ "param": {
+  "3ab8": {
+   "A": "que efecto"
+  },
+  "5482": {
+   "A": "por cuanto",
+   "DE": "lo que se multiplica"
+  },
+  "915c": {
+   "A": "en que canal",
+   "HL": "la partitura"
+  },
+  "90fd": {
+   "HL": "la partitura del canal A",
+   "DE": "la del canal B",
+   "BC": "la del canal C"
+  },
+  "1614": {
+   "HL": "la partitura del canal A",
+   "DE": "la del canal B",
+   "BC": "la del canal C"
+  },
+  "974a": {
+   "A": "registro del PSG",
+   "C": "valor"
+  },
+  "9752": {
+   "A": "fila del teclado",
+   "E": "bit de la tecla"
+  },
+  "40fc": {
+   "B": "fila",
+   "C": "columna"
+  },
+  "411d": {
+   "B": "fila",
+   "C": "columna"
+  },
+  "4166": {
+   "L": "tipo",
+   "C": "postura"
+  },
+  "402f": {
+   "HL": "el dibujo",
+   "BC": "sus medidas"
+  },
+  "59b4": {
+   "IY": "la animacion"
+  },
+  "5a4b": {
+   "IY": "la animacion",
+   "C": "que lado"
+  },
+  "5a43": {
+   "IY": "la animacion",
+   "C": "que animacion"
+  },
+  "5976": {
+   "IY": "la animacion"
+  },
+  "5981": {
+   "IY": "la animacion"
+  },
+  "5a2b": {
+   "IY": "la animacion",
+   "C": "cuantas veces"
+  },
+  "59b9": {
+   "IY": "el recorrido"
+  },
+  "6672": {
+   "IY": "la animacion"
+  },
+  "5433": {
+   "IY": "el texto"
+  },
+  "1232": {
+   "IY": "el texto"
+  },
+  "982c": {
+   "HL": "donde",
+   "A": "con que",
+   "B": "medias columnas",
+   "C": "lineas"
+  },
+  "9842": {
+   "HL": "donde",
+   "A": "con que",
+   "B": "columnas",
+   "C": "lineas"
+  },
+  "988f": {
+   "HL": "direccion de la VRAM",
+   "A": "el byte"
+  },
+  "956e": {
+   "HL": "ocho bytes",
+   "DE": "direccion de la VRAM"
+  },
+  "9878": {
+   "HL": "de donde",
+   "DE": "direccion de la VRAM",
+   "BC": "cuantos bytes"
+  },
+  "3dc2": {
+   "A": "tipo",
+   "HL": "su ficha"
+  },
+  "5961": {
+   "L": "tipo"
+  },
+  "593a": {
+   "A": "cuanto puede salirse",
+   "HL": "su X"
+  },
+  "472f": {
+   "IX": "cual"
+  },
+  "459c": {
+   "IX": "los caracteres",
+   "DE": "donde",
+   "A": "cuantos",
+   "E": "columna"
+  },
+  "4795": {
+   "DE": "que columna",
+   "IX": "donde se deja"
+  },
+  "691e": {
+   "HL": "el numero",
+   "B": "fila",
+   "C": "columna"
+  },
+  "68d4": {
+   "HL": "el numero"
+  },
+  "955e": {
+   "A": "la letra",
+   "B": "fila",
+   "C": "columna"
+  },
+  "9536": {
+   "A": "la letra",
+   "DE": "donde"
+  },
+  "5468": {
+   "A": "la letra"
+  },
+  "5787": {
+   "A": "su ancho",
+   "C": "ancho del otro",
+   "IY": "el otro"
+  },
+  "57a9": {
+   "A": "su alto",
+   "C": "alto del otro",
+   "IY": "el otro"
+  },
+  "98db": {
+   "HL": "cuanto queda",
+   "DE": "donde va cada raya"
+  },
+  "98ef": {
+   "B": "que raya",
+   "C": "encendida o apagada",
+   "DE": "donde va cada una"
+  },
+  "9998": {
+   "HL": "el dibujo",
+   "B": "fila",
+   "C": "columna"
+  },
+  "59ad": {
+   "A": "su altura"
+  },
+  "981a": {
+   "IX": "que rutina"
+  },
+  "6353": {
+   "IY": "la lista"
+  },
+  "1532": {
+   "IY": "la lista",
+   "IX": "la primera ficha",
+   "HL": "los aparcados"
+  },
+  "456e": {
+   "A": "cuantos caracteres",
+   "DE": "donde"
+  },
+  "4612": {
+   "A": "cuantos caracteres",
+   "DE": "donde"
+  },
+  "979a": {
+   "HL": "que teclas se miran"
+  },
+  "4920": {
+   "HL": "el final de la fila",
+   "BC": "lo que hay de una columna a otra"
+  },
+  "49a0": {
+   "HL": "el principio de la fila",
+   "BC": "lo que hay de una columna a otra"
+  },
+  "3c89": {
+   "DE": "cuanto por delante"
+  },
+  "94ae": {
+   "B": "la cuenta"
+  },
+  "962c": {
+   "HL": "el dibujo",
+   "DE": "donde"
+  },
+  "95c4": {
+   "HL": "el dibujo",
+   "DE": "donde"
+  }
+ },
+ "deja": {
+  "54a7": {
+   "A": "numero al azar"
+  },
+  "5482": {
+   "HL": "el producto"
+  },
+  "40fc": {
+   "DE": "direccion en el bufer"
+  },
+  "411d": {
+   "DE": "direccion de la VRAM"
+  },
+  "5545": {
+   "HL": "lo lejos que esta el heroe"
+  },
+  "555f": {
+   "A": "lo lejos que esta a lo alto"
+  },
+  "4166": {
+   "HL": "el dibujo",
+   "BC": "sus medidas"
+  },
+  "5931": {
+   "HL": "su sitio entre los aparcados"
+  },
+  "59ad": {
+   "A": "la altura entre ocho"
+  },
+  "5a85": {
+   "BC": "el numero con signo"
+  },
+  "3b45": {
+   "A": "lo que avanza"
+  },
+  "13ee": {
+   "A": "lo que se ve en la barra"
+  },
+  "5468": {
+   "HL": "su dibujo"
+  },
+  "94bd": {
+   "B": "la cuenta"
+  },
+  "946a": {
+   "DE": "por donde iba"
+  },
+  "947b": {
+   "DE": "por donde iba"
+  },
+  "1453": {
+   "A": "lo que ha cambiado"
+  }
+ }
+}

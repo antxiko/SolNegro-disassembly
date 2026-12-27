@@ -1,0 +1,148 @@
+3acb los efectos: numero, y donde esta su partitura
+3dd2 el dec de las vidas del heroe: a cero, no se gastan
+5431 el dibujo cae en media columna
+5432 que dibujo grande toca
+5a8a los puntos de cada tipo
+5aa3 las ocho teclas
+5ab4 la lista del nivel: tipo, Y y X
+5c79 el nombre, OPERA SOFT y las teclas del titulo
+5cd1 el nombre del juego
+5d06 alto y ancho del heroe
+5d07 ancho del heroe
+5d08 alto del halcon
+5d09 ancho del halcon
+6874 escribir en grande
+6948 los suelos y paredes de cada trozo del nivel
+6c31 los decorados que van por delante
+6c55 los tramos: entre que dos paredes
+6cb1 los sitios de cada tipo
+6d2b los puntos de control: X, Y y marcas
+6d3c que obstaculo mueve cada columna de arriba
+6d42 que obstaculo mueve cada columna de abajo
+6d48 el mapa del nivel
+7e38 los bloques: cuatro caracteres cada uno
+81b8 los caracteres del fondo
+89b8 las cifras
+8a08 las letras
+8ae0 los siete bytes de cada tipo
+8dcc el dec de la vida del halcon: a cero, no se gasta
+8e26 el silencio
+8e57 el silencio
+9023 el silencio
+90de las rutinas de las ordenes de musica
+90fc una envolvente que no hace nada
+9502 la marca de antes de las fichas
+9709 el gancho de la interrupcion
+9714 H.TIMI
+97cf los bits de cada direccion de la palanca
+9ce7 volcar despacio o deprisa, segun el MSX
+9de7 lo que va antes de las variables
+9de8 los puntos que ya estan escritos
+9de9 las teclas de ahora
+9deb las teclas de ahora
+9dec las teclas de antes
+9ded la combinacion del truco, ahora
+9dee la combinacion del truco, antes
+9def la escena final: 7, toca; 6, ya montada
+9df0 la barra de la mochila, tal como se pinta
+9df1 calor de la mochila
+9df2 la mochila esta quemada
+9df3 el canion esta quemado
+9df4 calor del canion
+9df5 que se busca en la columna: suelo, techo o lados
+9df6 cuanto se ha acercado la luna
+9df7 cuadros que han pasado
+9dfc quien trae el arreglo del canion
+9dfe quien trae el arreglo de la mochila
+9e00 los puntos
+9e02 semilla del azar
+9e04 su X, antes de moverse
+9e06 su Y, antes de moverse
+9e09 alto del que se mira
+9e0a ancho del que se mira
+9e0b hay que dejar de mover: el heroe ha vuelto atras
+9e0c el techo con que ha dado
+9e0e el suelo que pisa
+9e10 la pared con que ha chocado
+9e12 por donde va en la lista de la columna
+9e14 cuantos quedan en la lista de la columna
+9e19 marca que nadie lee
+9e1b la X del heroe menos 40
+9e1d vueltas que lleva
+9e1f la llave y la jaula: 1, la tiene; 0, el halcon va suelto
+9e20 vida del halcon
+9e21 vida del heroe
+9e22 la barra del canion, tal como se pinta
+9e24 cuenta de la oleada
+9e25 el recorrido de la oleada
+9e2a como va la muerte del heroe
+9e2b donde se escribe la letra
+9e2d las cinco cifras
+9e4a canal A
+9e4b el canal A, desde el segundo byte
+9e63 canal B
+9e7c canal C
+9e95 periodo del ruido; el bit 7, si ha cambiado
+9e96 mezclador del PSG
+9e97 que canal se esta tocando
+9e98 pila del canal A
+9ea2 pila del canal B
+9eac pila del canal C
+9eba X donde se pinta
+9ebc Y donde se pinta
+9ebd el rectangulo del decorado
+9ec0 lo que avanza el fondo, para el bucle
+9ec1 cuanto avanza el fondo
+9ec2 X del fondo
+9ec4 Y del fondo
+9ec6 alto del dibujo
+9ec7 ancho del dibujo
+9ec8 columnas que se quedan fuera por la izquierda
+9ec9 filas que se quedan fuera por arriba
+9eca columnas que se ven
+9ecb filas que se ven
+9ecc el dibujo va del reves
+9ecd topes del fondo
+9ece cuanto se ha movido el fondo
+9ecf el dibujo va sin mascara, o corrido medio byte
+9ed0 la columna del fondo cae a medias
+9ed4 cuantos rectangulos hay que repintar
+9ed5 los rectangulos que hay que repintar
+9f74 lo que va antes de las fichas
+9f75 la marca de antes de las fichas
+9f76 la primera ficha
+9f87 el heroe
+9f88 las marcas de lado del heroe
+9f89 estado del heroe
+9f8b cuenta del heroe
+9f8c cuenta propia del heroe
+9f8f velocidad en Y del heroe
+9f90 postura del heroe
+9f92 dato del heroe
+9f94 Y del heroe
+9f95 X del heroe
+9f96 X del heroe, byte alto
+9f99 el halcon
+9f9b estado del halcon
+9f9d cuenta del halcon
+9fa6 Y del halcon
+9fa7 X del halcon
+9fab las veinte fichas de los demas
+a16d las siete fichas de la oleada
+a1eb las cinco balas del heroe
+a245 quien trae el arreglo de la mochila
+a257 quien trae el arreglo del canion, y la ultima ficha
+a269 la marca de despues de las fichas
+a26a la tira de caracteres del fondo, con la columna de la izquierda
+a26b la tira de caracteres del fondo
+a28b la tira de caracteres del fondo, columna de la derecha
+a488 el final de la tira, menos uno
+a489 el final de la tira
+a48a los aparcados: marca, tipo, Y y X
+a88a los colores del marco
+f3e0 copia del registro 1 del VDP
+f3eb color del borde
+faf8 la ranura de la ampliacion de la BIOS: cero en un MSX1
+fcc0 la ranura de la BIOS
+fd9f el gancho de la interrupcion
+fda0 H.TIMI

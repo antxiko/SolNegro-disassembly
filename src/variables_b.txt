@@ -1,0 +1,151 @@
+1223 el letrero CODIGO
+122e los siete huecos
+1231 las siete cifras que se teclean
+1239 el codigo bueno: 2414520
+1240 que tecla es cada cifra: fila, bit y su letra
+518a el dibujo cae en media columna
+518b que dibujo grande toca
+59c7 los puntos de cada tipo
+59ea las ocho teclas
+59fb la lista del nivel: tipo, Y y X
+5c84 el nombre, OPERA SOFT y las teclas del titulo
+5cdc el nombre del juego
+5d11 alto de la heroina, segun este de pie o agachada
+5d12 ancho de la heroina
+5d13 alto del pez
+5d14 ancho del pez
+68e5 los aparcados: marca, tipo, Y y X
+6d36 el dibujo grande de arriba
+6d3c otro dibujo grande
+6d42 otro dibujo grande
+6d48 otro dibujo grande
+6d4e escribir en grande
+6e23 los suelos y paredes de cada trozo del nivel
+7199 los decorados que van por delante
+719a los tramos: entre que dos paredes
+71f8 la escena final: 7, toca; 6, ya montada
+7240 los puntos de control: X, Y y marcas
+73c5 los efectos: numero, y donde esta su partitura
+7635 el mapa del nivel
+8725 los bloques: cuatro caracteres cada uno
+8a21 los caracteres del fondo
+9221 las cifras
+9271 las letras
+9349 los siete bytes de cada tipo
+98ac el gancho de la interrupcion
+98b7 H.TIMI
+9972 los bits de cada direccion de la palanca
+9e8a volcar despacio o deprisa, segun el MSX
+9fc3 la marca de antes de las fichas
+9ff1 el silencio
+a022 el silencio
+a1ee el silencio
+a2a9 las rutinas de las ordenes de musica
+a2c7 una envolvente que no hace nada
+a697 los aparcados: marca, tipo, Y y X
+aa97 los colores del marco
+ae97 los puntos que ya estan escritos
+ae98 las teclas de ahora
+ae99 las teclas de antes
+ae9a la combinacion del truco, ahora
+ae9b la combinacion del truco, antes
+ae9c calor de la mochila
+ae9d la barra de la mochila, tal como se pinta
+ae9e la mochila esta quemada
+ae9f el arma esta quemada
+aea0 calor del arma
+aea1 cuanto se ha acercado la luna
+aea2 cuadros que han pasado
+aea3 hay que dejar de mover: la heroina ha vuelto atras
+aea4 agachada: 7; de pie: 6
+aea5 que se busca en la columna: suelo, techo o lados
+aeaa semilla del azar
+aeac quien trae el arreglo del arma
+aeae los puntos
+aeb0 quien trae el arreglo de la mochila
+aeb4 que barca lleva el cable
+aeb6 su X, antes de moverse
+aeb8 su Y, antes de moverse
+aeba marcas de la heroina que impiden que le den
+aebb hay arpones de camino
+aebd por donde va en la lista de la columna
+aebf cuantos quedan en la lista de la columna
+aec0 alto del que se mira
+aec1 ancho del que se mira
+aec2 el suelo que pisa
+aec4 la pared con que ha chocado
+aec9 el techo con que ha dado
+aecc la X de la heroina menos 40
+aece vueltas que lleva
+aed0 vida del pez
+aed1 vida de la heroina
+aed2 la barra del arma, tal como se pinta
+aed4 el recorrido de la oleada
+aed6 como va la muerte de la heroina, y si se la traga la arena
+aed7 donde se escribe la letra
+aed9 las cinco cifras
+aef6 canal A
+aef7 el canal A, desde el segundo byte
+af0f canal B
+af28 canal C
+af41 periodo del ruido; el bit 7, si ha cambiado
+af42 mezclador del PSG
+af43 que canal se esta tocando
+af44 pila del canal A
+af4e pila del canal B
+af58 pila del canal C
+af7c X donde se pinta
+af7e Y donde se pinta
+af7f el rectangulo del decorado
+af82 lo que avanza el fondo, para el bucle
+af83 cuanto avanza el fondo
+af84 X del fondo
+af86 Y del fondo
+af88 alto del dibujo
+af89 ancho del dibujo
+af8a columnas que se quedan fuera por la izquierda
+af8b filas que se quedan fuera por arriba
+af8c columnas que se ven
+af8d filas que se ven
+af8e el dibujo va del reves
+af8f topes del fondo
+af90 cuanto se ha movido el fondo
+af91 el dibujo va sin mascara, o corrido medio byte
+af92 la columna del fondo cae a medias
+af96 cuantos rectangulos hay que repintar
+af97 los rectangulos que hay que repintar
+b036 la marca de antes de las fichas
+b037 la marca de antes de las fichas
+b038 la primera ficha
+b049 la heroina
+b04a las marcas de lado de la heroina
+b04b estado de la heroina
+b04d cuenta de la heroina
+b04e cuenta propia de la heroina
+b051 velocidad en Y de la heroina
+b052 postura de la heroina
+b054 dato de la heroina
+b056 Y de la heroina
+b057 X de la heroina
+b058 X de la heroina, byte alto
+b05b el pez
+b068 Y del pez
+b069 X del pez
+b06d las veinte fichas de los demas
+b22f las siete fichas de la oleada
+b2ad las cinco balas de la heroina
+b307 quien trae el arreglo de la mochila
+b319 quien trae el arreglo del arma, y la ultima ficha
+b32b la marca de despues de las fichas
+b32c la tira de caracteres del fondo, con la columna de la izquierda
+b32d la tira de caracteres del fondo
+b34d la tira de caracteres del fondo, columna de la derecha
+b54a el final de la tira, menos uno
+b54b el final de la tira
+f3e0 copia del registro 1 del VDP
+f3eb color del borde
+faf8 la ranura de la ampliacion de la BIOS: cero en un MSX1
+fcbc DRWSCL, una variable del BASIC: con 0x4F, el atajo al final
+fcc0 la ranura de la BIOS
+fd9f el gancho de la interrupcion
+fda0 H.TIMI
