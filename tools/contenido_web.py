@@ -103,4 +103,4 @@ PAGINAS = [[('PHASE-ONE.html',
 
 VIEJAS = {}
 
-LOGOTIPO = 'pantalla_carga.png'
+LOGOTIPO = 'rotulo.png'
